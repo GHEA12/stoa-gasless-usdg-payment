@@ -62,11 +62,13 @@ The script refuses to sign or stops with a clear error when:
 
 **Test transaction**
 
-- Payment tx hash: `0x0fe8bd0dae9b7ed833613fa821e5180d8b2d0dec0d17fe2074562a14fc799758`
-- Payer: `0x309DcaD7bd96C2d013a83c6d4273C0b3f267Ed89`
+- Payment tx hash: `0x8cf560ab20b44e5deada313526fc0b08619168690b94094b90403bcf8cb4430c`
+- Payer (signer only): `0x309DcaD7bd96C2d013a83c6d4273C0b3f267Ed89`
+- Submitted on chain by a separate relayer wallet: `0xf3A39E90aAaA5ADFbb0dC3b43C70B8d2d64AF608` — the payer never sent a transaction, which is what makes this payment gasless
 - Amount: 0.01 USDG to `0x198c5C93259BEacd55862B8bEA0474a78441f995`
-- Confirmed on chain in block 126965019: the receipt carries the `AuthorizationUsed` event for the signed nonce and the 0.01 USDG `Transfer` to the seller
+- Confirmed on chain in block 127078357: the receipt carries the `AuthorizationUsed` event for the signed nonce and the 0.01 USDG `Transfer` to the seller
 - Result: the paid call returned the trade brief; the full JSON is saved in this repo as `brief-result.json` (STOA token safety verdict "ok", plus CoinMarketCap market context)
+- An earlier payment (`0x0fe8bd0dae9b7ed833613fa821e5180d8b2d0dec0d17fe2074562a14fc799758`, block 126965019) used the same signed authorization flow but was submitted by the payer's own wallet; the relayer-submitted transaction above is the canonical gasless one for this bounty
 - The live run was signed from the payer's own browser wallet (OKX) through the same x402 / EIP-3009 flow this script implements; the key never left the wallet
 
 **Relay status (verified 1 Dec 2026, live docs + live `/call` response)**
