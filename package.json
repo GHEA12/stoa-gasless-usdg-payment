@@ -1,0 +1,1 @@
+{"dependencies":{"ethers":"^6.13.0"},"description":"Pay a Stoa agent service gaslessly with USDG via x402 / EIP-3009 on Robinhood Chain","name":"stoa-gasless-usdg-payment","private":true,"scripts":{"pay":"node pay-stoa-service.mjs"},"type":"module","version":"1.0.0"}
